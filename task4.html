@@ -1,0 +1,58 @@
+<!-- Adding New Tasks 
+ . Filtering Tasks
+Add functionality to filter tasks by category or status
+ (e.g., show only “Completed” tasks or tasks under the “Work” category).
+Provide a dropdown or set of buttons for users to choose a filter.
+When a filter is selected, only display the tasks that match the selected category or status. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="task4.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+    <h1>Task Manager</h1>
+    <input id="taskNameInput" type="text" placeholder="Enter task name" />
+    <br><br>
+    <input id="categoryInput" type="text" placeholder="Enter category" />
+    <br><br>
+    Deadline   :
+    <input id="deadlineInput" type="date" />
+    <br><br>
+    Initial task status   :
+    <select id="statusInput">
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+    </select>
+    <br><br>
+    <button id="addTaskButton">Add Task</button>
+    <br><br>
+Filter by catergory
+<select id="categoryFilter">
+    <option value="All">All</option>
+</select>
+
+<br><br>
+
+Filter by Status:
+<select id="statusFilter">
+    <option value="All">All</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Completed">Completed</option>
+    <option value="Pending">Pending</option>
+    <option value="Overdue">Overdue</option>
+</select>
+
+<br><br>
+
+    <ul id="taskList"></ul>
+
+
+
+    
+</body>
+</html>
