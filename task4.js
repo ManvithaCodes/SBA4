@@ -66,15 +66,15 @@ function renderTasks() {
     const selectedStatus = statusFilter.value;
 
     let tasksToDisplay = tasks;
-
+    // Filter by category if not "All"
     if (selectedCategory !== "All") {
         tasksToDisplay = tasksToDisplay.filter(task => task.category === selectedCategory);
     }
-
+    // Filter by status if not "All"
     if (selectedStatus !== "All") {
         tasksToDisplay = tasksToDisplay.filter(task => task.status === selectedStatus);
     }
-
+    // Check overdue status for displayed tasks
     tasksToDisplay.forEach(task => {
         checkOverdue(task);
 
@@ -102,7 +102,7 @@ function renderTasks() {
         taskList.appendChild(li);
     });
 }
-
+// Initial render
 renderTasks();
 
 // Button event
