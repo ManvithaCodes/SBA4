@@ -1,4 +1,4 @@
-// Task storage
+
 const tasks = [];
 
 // Add a new task
@@ -9,6 +9,7 @@ function addTask(taskName, category, deadline, status) {
         deadline: deadline,
         status: status
     };
+    //pushing task
     tasks.push(task);
     updateCategoryFilterOptions();
 }
@@ -78,24 +79,26 @@ function renderTasks() {
         checkOverdue(task);
 
         let li = document.createElement("li");
-
+        // Creating status dropdown
         let statusSelect = document.createElement("select");
         ["In Progress", "Completed", "Pending", "Overdue"].forEach(optionText => {
             let option = document.createElement("option");
             option.value = optionText;
             option.textContent = optionText;
+            // Set the current status as selected
             if (task.status === optionText) option.selected = true;
             statusSelect.appendChild(option);
         });
-
+        // Update task status on change
         statusSelect.addEventListener("change", function () {
             task.status = this.value;
             renderTasks();
         });
-
+        // Display task details
         li.textContent = `Task: ${task.taskName}, Category: ${task.category}, Deadline: ${task.deadline}, Status: `;
+        // Append status dropdown to the task item
         li.appendChild(statusSelect);
-
+        // Append task to the list
         taskList.appendChild(li);
     });
 }
