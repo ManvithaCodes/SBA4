@@ -6,6 +6,7 @@ function addTask(taskName, category, deadline, status) {
         taskName: taskName,
         category: category,
         deadline: deadline,
+
         status: status
     };
     tasks.push(task);
